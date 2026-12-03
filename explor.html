@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Parepare — Temukan Wisata, Nikmati Parepare</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        coastal: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        sunset: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Scrollbar */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 15%, rgba(249, 115, 22, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 60%, rgba(16, 185, 129, 0.08) 0px, transparent 55%),
+                radial-gradient(at 90% 95%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Hide scrollbar for clean horizontal scroll if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Elegant Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Hero Ken Burns Slow Zoom Animation */
+        @keyframes kenBurns {
+            0% { transform: scale(1.02); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1.02); }
+        }
+        .animate-ken-burns {
+            animation: kenBurns 24s ease-in-out infinite;
+        }
+
+        /* Floating Subtle Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Card Stagger Reveal */
+        @keyframes fadeUpCard {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-reveal {
+            animation: fadeUpCard 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Toast Notification Transition */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-coastal-600 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER / NAVBAR (Struktur Menu Final) ==================== -->
+    <header id="main-navbar" class="sticky top-0 z-40 bg-gradient-to-r from-white/95 via-sky-50/95 to-orange-50/95 backdrop-blur-xl border-b border-sky-200/70 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Explore Parepare -->
+                <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-coastal-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg md:text-xl tracking-tight text-slate-900 block leading-none">
+                            Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-coastal-600 via-teal-500 to-sunset-500">Parepare</span>
+                        </span>
+                        <span class="text-[11px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-orange-500 tracking-wide">Kota Cinta & Pesisir</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Menu (Sesuai Struktur Menu Final) -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-coastal-700 bg-coastal-50 transition-colors">
+                        🏠 Beranda
+                    </button>
+                    <button onclick="focusSearch()" data-nav="cari" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors">
+                        🔍 Cari Wisata
+                    </button>
+                    <button onclick="navigateTo('peta')" data-nav="peta" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors">
+                        🗺️ Peta Wisata
+                    </button>
+                    <button onclick="navigateTo('destinasi')" data-nav="destinasi" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors">
+                        ⭐ Destinasi
+                    </button>
+                    <button onclick="navigateTo('favorit')" data-nav="favorit" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors relative flex items-center gap-1.5">
+                        ❤️ Favorit
+                        <span id="nav-fav-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-rose-500 rounded-full">0</span>
+                    </button>
+                    <button onclick="navigateTo('faq')" data-nav="faq" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors">
+                        ❓ FAQ
+                    </button>
+                    <button onclick="navigateTo('tentang')" data-nav="tentang" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-coastal-700 hover:bg-slate-100 transition-colors">
+                        ℹ️ Tentang
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button & Favorite Quick Access -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="navigateTo('favorit')" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 relative" aria-label="Favorit Saya">
+                        <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                        <span id="mobile-fav-badge" class="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-bold text-white bg-rose-600 rounded-full border-2 border-white">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('beranda'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>🏠</span> Beranda
+            </button>
+            <button onclick="focusSearch(); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>🔍</span> Cari Wisata
+            </button>
+            <button onclick="navigateTo('peta'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>🗺️</span> Peta Wisata
+            </button>
+            <button onclick="navigateTo('destinasi'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>⭐</span> 9 Destinasi Utama
+            </button>
+            <button onclick="navigateTo('favorit'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center justify-between">
+                <span class="flex items-center gap-3"><span>❤️</span> Favorit Saya</span>
+                <span id="drawer-fav-badge" class="px-2 py-0.5 text-xs font-bold bg-rose-100 text-rose-700 rounded-full">0</span>
+            </button>
+            <button onclick="navigateTo('faq'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>❓</span> FAQ (Tanya Jawab)
+            </button>
+            <button onclick="navigateTo('tentang'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-coastal-50 hover:text-coastal-700 flex items-center gap-3">
+                <span>ℹ️</span> Tentang Aplikasi
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- VIEW 1: BERANDA (Scene 1 Opening, Scene 2 Beranda, Scene 3 Pencarian, Scene 4 Peta, Scene 12 Penutup) -->
+        <div id="view-beranda" class="view-section">
+            
+            <!-- SCENE 1: OPENING HERO SECTION -->
+            <section id="scene-opening" class="relative overflow-hidden bg-gradient-to-br from-sky-900 via-coastal-900 to-indigo-950 text-white">
+                <!-- Background Panorama Parepare -->
+                <div class="absolute inset-0 z-0">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" 
+                        onerror="this.src='https://placehold.co/1920x900/0c4a6e/ffffff?text=Panorama+Pesisir+Kota+Parepare'"
+                        alt="Panorama Pesisir Kota Parepare" 
+                        class="w-full h-full object-cover opacity-65 animate-ken-burns"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-b from-sky-950/60 via-teal-950/45 to-indigo-950/90"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-sky-600/30 via-fuchsia-500/15 to-amber-500/30"></div>
+                </div>
+
+                <!-- Decorative Colorful Ambient Glows -->
+                <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-400/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-1/3 right-0 w-96 h-96 bg-amber-400/25 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 left-1/3 w-96 h-96 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:pt-28 md:pb-36 flex flex-col items-center text-center">
+                    <!-- Badge Logo Explore Parepare -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500/25 via-teal-500/25 to-amber-500/25 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-bold mb-7 shadow-lg animate-float">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i>
+                        <span>Panduan Wisata Kota Parepare, Sulawesi Selatan</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight max-w-4xl leading-[1.1] mb-5 drop-shadow-lg">
+                        Explore <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-amber-200 to-rose-300">Parepare</span>
+                    </h1>
+                    
+                    <!-- Tagline -->
+                    <p class="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-amber-200 mb-4 tracking-tight drop-shadow">
+                        “Temukan Wisata, Nikmati Parepare”
+                    </p>
+                    
+                    <p class="text-sm sm:text-base md:text-lg text-sky-50 max-w-2xl mb-10 leading-relaxed font-normal">
+                        Jelajahi keindahan pesisir teluk, jejak sejarah B.J. Habibie, ruang terbuka hijau, hingga kuliner khas Kota Bandar Madani dalam satu panduan praktis.
+                    </p>
+
+                    <!-- Tombol Interaksi Scene 1: Jelajahi Sekarang -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-12">
+                        <button onclick="scrollToExplore()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400 hover:from-rose-600 hover:via-orange-600 hover:to-amber-500 text-white font-heading font-extrabold text-base shadow-xl shadow-orange-500/40 flex items-center justify-center gap-2.5 transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                            <span>Jelajahi Sekarang</span>
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="navigateTo('peta')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-500/30 to-teal-500/30 hover:from-sky-500/45 hover:to-teal-500/45 backdrop-blur-md border border-cyan-200/40 text-white font-heading font-bold text-base flex items-center justify-center gap-2.5 transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer shadow-lg">
+                            <i data-lucide="map" class="w-5 h-5 text-cyan-300"></i>
+                            <span>Buka Peta Wisata</span>
+                        </button>
+                    </div>
+
+                    <!-- Highlight Stats Strip (Colorful Cards) -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl w-full pt-4">
+                        <div class="p-3 rounded-2xl bg-sky-500/20 backdrop-blur-md border border-sky-300/30 text-center">
+                            <div class="font-heading font-extrabold text-xl sm:text-2xl text-cyan-300">9+</div>
+                            <div class="text-[11px] sm:text-xs text-white font-semibold">Destinasi Ikonik</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-500/20 backdrop-blur-md border border-amber-300/30 text-center">
+                            <div class="font-heading font-extrabold text-xl sm:text-2xl text-amber-300">Gratis</div>
+                            <div class="text-[11px] sm:text-xs text-white font-semibold">Mayoritas Wisata</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-500/20 backdrop-blur-md border border-emerald-300/30 text-center">
+                            <div class="font-heading font-extrabold text-xl sm:text-2xl text-emerald-300">GPS</div>
+                            <div class="text-[11px] sm:text-xs text-white font-semibold">Navigasi Langsung</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCENE 2 & SCENE 3: PENCARIAN WISATA DI BERANDA -->
+            <section id="scene-beranda-search" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20 mb-12">
+                <div class="bg-gradient-to-br from-white via-sky-50/70 to-amber-50/70 backdrop-blur-xl rounded-3xl shadow-2xl shadow-sky-900/10 border-2 border-white p-6 sm:p-8 md:p-10">
+                    <div class="max-w-3xl mx-auto text-center mb-6">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-500 to-teal-500 text-white text-xs font-bold mb-2.5 shadow-sm">
+                            ✨ Pencarian Cepat Destinasi
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                            🔍 Mau pergi ke mana hari ini?
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            Ketik nama tempat wisata seperti <button onclick="quickSearch('Anjungan Cempae')" class="text-orange-600 font-bold hover:underline cursor-pointer">“Anjungan Cempae”</button>, <button onclick="quickSearch('Ladoma')" class="text-emerald-600 font-bold hover:underline cursor-pointer">“Ladoma”</button>, atau <button onclick="quickSearch('Pasar Senggol')" class="text-purple-600 font-bold hover:underline cursor-pointer">“Pasar Senggol”</button>.
+                        </p>
+                    </div>
+
+                    <!-- Search Bar Input -->
+                    <div class="max-w-2xl mx-auto relative">
+                        <div class="relative flex items-center group">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center absolute left-2.5 pointer-events-none shadow-sm z-10">
+                                <i data-lucide="search" class="w-5 h-5"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="search-input" 
+                                oninput="handleSearch(this.value)"
+                                onkeydown="if(event.key === 'Enter') { event.preventDefault(); executeSearchAndNavigate(); }"
+                                placeholder="Cari nama tempat wisata di Parepare..." 
+                                class="w-full pl-16 pr-32 py-4 rounded-2xl bg-white border-2 border-sky-200 focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15 focus:outline-none text-slate-900 font-medium placeholder-slate-400 transition-all text-base shadow-sm"
+                            >
+                            <div class="absolute right-2.5 flex items-center gap-1.5">
+                                <button 
+                                    id="clear-search-btn"
+                                    onclick="clearSearch()" 
+                                    class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                                >
+                                    Reset
+                                </button>
+                                <button 
+                                    type="button"
+                                    onclick="executeSearchAndNavigate()" 
+                                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold transition-colors cursor-pointer shadow-sm"
+                                >
+                                    Cari
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Hasil Pencarian Instan Dropdown di Beranda -->
+                        <div id="instant-search-results" class="hidden mt-3 bg-white rounded-2xl border border-sky-200 shadow-xl overflow-hidden text-left divide-y divide-slate-100"></div>
+                    </div>
+
+                    <!-- Quick Search Chips -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+                        <span class="text-xs font-bold text-slate-500 mr-1">Pencarian populer:</span>
+                        <button onclick="quickSearch('Anjungan Cempae')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+                            🌅 Anjungan Cempae
+                        </button>
+                        <button onclick="quickSearch('Ladoma')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+                            🌿 Ladoma
+                        </button>
+                        <button onclick="quickSearch('Pasar Senggol')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white text-xs font-bold transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+                            🛍️ Pasar Senggol
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOMBOL NAVIGASI KE LEMBARAN LAIN (Agar Beranda Tidak Menumpuk Semua Halaman) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <button onclick="navigateTo('destinasi')" class="group p-6 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-amber-50 hover:to-orange-50 border border-slate-200/80 shadow-sm hover:shadow-lg text-left transition-all cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">⭐</div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-900 mb-1">9 Destinasi Wisata</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-3">Lihat daftar lengkap 9 tempat wisata ikonik Kota Parepare.</p>
+                        <span class="text-xs font-bold text-amber-600">Buka Lembaran Destinasi →</span>
+                    </button>
+
+                    <button onclick="navigateTo('peta')" class="group p-6 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-sky-50 hover:to-teal-50 border border-slate-200/80 shadow-sm hover:shadow-lg text-left transition-all cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🗺️</div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-900 mb-1">Peta Wisata</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-3">Pantau titik lokasi wisata langsung di Google Maps Parepare.</p>
+                        <span class="text-xs font-bold text-sky-600">Buka Lembaran Peta →</span>
+                    </button>
+
+                    <button onclick="navigateTo('favorit')" class="group p-6 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-rose-50 hover:to-pink-50 border border-slate-200/80 shadow-sm hover:shadow-lg text-left transition-all cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">❤️</div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-900 mb-1">Favorit Saya</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-3">Lihat daftar tempat wisata yang sudah Anda simpan.</p>
+                        <span class="text-xs font-bold text-rose-600">Buka Lembaran Favorit →</span>
+                    </button>
+
+                    <button onclick="navigateTo('tentang')" class="group p-6 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-emerald-50 hover:to-teal-50 border border-slate-200/80 shadow-sm hover:shadow-lg text-left transition-all cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">ℹ️</div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-900 mb-1">Tentang Website</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-3">Informasi panduan wisata Explore Parepare & simpan permanen.</p>
+                        <span class="text-xs font-bold text-emerald-600">Buka Lembaran Tentang →</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW: LEMBARAN DESTINASI WISATA (Terpisah dari Beranda) -->
+        <div id="view-destinasi" class="view-section hidden">
+            <section id="section-destinasi-populer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <button onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-coastal-600 hover:underline mb-3 cursor-pointer">
+                            ← Kembali ke Beranda
+                        </button>
+                        <div class="block">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider mb-2">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                                <span>Lembaran Destinasi Wisata</span>
+                            </span>
+                        </div>
+                        <h2 id="destinations-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            ⭐ Destinasi Populer Parepare
+                        </h2>
+                        <p id="destinations-subheading" class="text-slate-600 text-sm sm:text-base mt-1">
+                            9 destinasi ikonik wajib dikunjungi saat berada di Kota Parepare
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <button id="dest-page-reset-btn" onclick="clearSearch()" class="hidden px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-colors cursor-pointer shadow-sm">
+                            Tampilkan Semua 9
+                        </button>
+                        <div id="search-result-counter" class="text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-teal-500 px-4 py-2 rounded-xl shadow-sm">
+                            Menampilkan 9 destinasi
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Cards Destinasi -->
+                <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                    <!-- Cards akan dirender secara dinamis oleh JavaScript -->
+                </div>
+
+                <!-- Empty State jika pencarian tidak ditemukan -->
+                <div id="search-empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="search-x" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Destinasi tidak ditemukan</h3>
+                    <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
+                        Maaf, kami tidak menemukan tempat wisata yang sesuai dengan kata kunci Anda. Coba cari nama destinasi lain seperti "Habibie", "Cempae", atau "Jompie".
+                    </p>
+                    <button onclick="clearSearch()" class="px-6 py-3 rounded-xl bg-coastal-600 hover:bg-coastal-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+                        Tampilkan Semua 9 Destinasi
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: DETAIL DESTINASI (Scene 5, 6, 7, 8, 9, 10, 11) -->
+        <div id="view-detail" class="view-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+                
+                <!-- Breadcrumb & Tombol Kembali -->
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <button onclick="navigateTo('beranda')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm border border-slate-200 shadow-sm transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Kembali ke Beranda</span>
+                    </button>
+                    <div class="text-xs sm:text-sm text-slate-500 hidden sm:block">
+                        Beranda / Destinasi / <span id="detail-breadcrumb-name" class="font-semibold text-slate-800">Nama Destinasi</span>
+                    </div>
+                </div>
+
+                <!-- SCENE 5: HEADER & INFORMASI UTAMA DESTINASI -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden mb-8">
+                    <!-- Foto Utama Destinasi -->
+                    <div class="relative h-64 sm:h-80 md:h-[420px] w-full bg-slate-200">
+                        <img id="detail-image" src="" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
+                        
+                        <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="detail-tagline-badge" class="px-3 py-1 rounded-full bg-sunset-500 text-white text-xs font-bold shadow">
+                                    Daya Tarik Utama
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-amber-300 text-xs font-bold flex items-center gap-1">
+                                    ⭐ <span id="detail-rating">4.8</span> (<span id="detail-review-count">0</span> ulasan)
+                                </span>
+                            </div>
+                            <h1 id="detail-title" class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2">
+                                Nama Destinasi
+                            </h1>
+                            <p class="text-slate-200 text-sm sm:text-base flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sunset-400 shrink-0"></i>
+                                <span id="detail-location-short">Lokasi, Parepare</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar & Tabel Informasi Utama (Scene 5 & Scene 10) -->
+                    <div class="p-6 sm:p-8">
+                        <!-- Tombol Aksi Utama: Petunjuk Arah, Simpan Favorit & Ganti Foto -->
+                        <div class="flex flex-wrap items-center gap-3 pb-6 mb-6 border-b border-slate-100">
+                            <button onclick="openDirectionsModal()" class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-coastal-600 hover:bg-coastal-700 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-coastal-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <span>🧭 Petunjuk Arah</span>
+                            </button>
+                            <button id="detail-fav-btn" onclick="toggleCurrentFavorite()" class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <span id="detail-fav-icon">♡</span>
+                                <span id="detail-fav-text">Simpan</span>
+                            </button>
+                            <label for="dest-photo-upload" class="px-5 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-heading font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <span>📷 Ganti & Simpan Foto</span>
+                            </label>
+                            <input type="file" id="dest-photo-upload" accept="image/*" onchange="handleUploadDestinationPhoto(event)" class="hidden">
+                            <button onclick="shareDestination()" class="px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer" title="Salin Info Destinasi">
+                                <i data-lucide="share-2" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Bagikan</span>
+                            </button>
+                        </div>
+
+                        <!-- Tabel Informasi Utama (Sesuai Tabel Scene 5) -->
+                        <h2 class="font-heading text-lg font-bold text-slate-900 mb-4">Informasi Utama</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-semibold text-slate-400 mb-1">🎟️ Tiket</div>
+                                <div id="detail-main-ticket" class="font-bold text-slate-900 text-sm">Gratis</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-semibold text-slate-400 mb-1">🕐 Jam Buka</div>
+                                <div id="detail-main-hours" class="font-bold text-slate-900 text-sm">24 Jam</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-semibold text-slate-400 mb-1">📍 Lokasi</div>
+                                <div id="detail-main-loc" class="font-bold text-slate-900 text-sm">Parepare</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs font-semibold text-slate-400 mb-1">🌅 Daya Tarik</div>
+                                <div id="detail-main-attraction" class="font-bold text-slate-900 text-sm">Laut & Sunset</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 sm:col-span-2 lg:col-span-1">
+                                <div class="text-xs font-semibold text-slate-400 mb-1">📸 Aktivitas</div>
+                                <div id="detail-main-activity" class="font-bold text-slate-900 text-sm">Foto & Bersantai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid 2 Kolom: Scene 6 (Profil & Sejarah) + Scene 7 (Informasi Penting) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+                    
+                    <!-- SCENE 6: PROFIL DAN SEJARAH (Kolom Kiri 7) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                            <h2 class="font-heading text-2xl font-extrabold text-slate-900 mb-5 flex items-center gap-2">
+                                <span>📖 Tentang Destinasi</span>
+                            </h2>
+                            
+                            <div class="space-y-5 text-slate-600 leading-relaxed text-sm sm:text-base">
+                                <div>
+                                    <h3 class="font-heading font-bold text-slate-900 text-base mb-1.5">Profil Singkat</h3>
+                                    <p id="detail-profile"></p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-coastal-50/70 border border-coastal-100">
+                                    <h3 class="font-heading font-bold text-coastal-900 text-base mb-1.5 flex items-center gap-2">
+                                        <i data-lucide="landmark" class="w-4 h-4 text-coastal-600"></i>
+                                        <span>Sejarah & Latar Belakang</span>
+                                    </h3>
+                                    <p id="detail-history" class="text-slate-700 text-sm leading-relaxed"></p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <h4 class="font-heading font-bold text-slate-900 text-sm mb-2">✨ Daya Tarik Utama</h4>
+                                        <p id="detail-attraction-desc" class="text-xs sm:text-sm text-slate-600"></p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <h4 class="font-heading font-bold text-slate-900 text-sm mb-2">🎯 Aktivitas Wisatawan</h4>
+                                        <p id="detail-activities-desc" class="text-xs sm:text-sm text-slate-600"></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <h4 class="font-heading font-bold text-slate-900 text-sm mb-2">🌤️ Kondisi Tempat</h4>
+                                        <p id="detail-condition" class="text-xs sm:text-sm text-slate-600"></p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80">
+                                        <h4 class="font-heading font-bold text-amber-900 text-sm mb-2">💡 Tips Berkunjung</h4>
+                                        <p id="detail-tips" class="text-xs sm:text-sm text-amber-900/80"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SCENE 11: RATING & REVIEW -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h2 class="font-heading text-2xl font-extrabold text-slate-900">
+                                        ⭐ Rating & Review Pengunjung
+                                    </h2>
+                                    <p class="text-slate-500 text-sm mt-0.5">Bagikan pengalaman kunjungan Anda di destinasi ini</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-heading font-extrabold text-slate-900 flex items-center justify-end gap-1">
+                                        <span class="text-amber-400">★</span>
+                                        <span id="review-summary-score">4.8</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400">dari 5.0</div>
+                                </div>
+                            </div>
+
+                            <!-- Form Input Review (Sesuai Scene 11) -->
+                            <form id="review-form" onsubmit="submitReview(event)" class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 mb-8">
+                                <h3 class="font-heading font-bold text-slate-900 text-base mb-3">
+                                    Bagaimana pengalaman Anda?
+                                </h3>
+
+                                <!-- Star Rating Selector -->
+                                <div class="flex items-center gap-2 mb-4" id="star-rating-selector">
+                                    <button type="button" onclick="setRating(1)" data-star="1" class="star-btn text-2xl sm:text-3xl text-amber-400 focus:outline-none transition-transform hover:scale-110">★</button>
+                                    <button type="button" onclick="setRating(2)" data-star="2" class="star-btn text-2xl sm:text-3xl text-amber-400 focus:outline-none transition-transform hover:scale-110">★</button>
+                                    <button type="button" onclick="setRating(3)" data-star="3" class="star-btn text-2xl sm:text-3xl text-amber-400 focus:outline-none transition-transform hover:scale-110">★</button>
+                                    <button type="button" onclick="setRating(4)" data-star="4" class="star-btn text-2xl sm:text-3xl text-amber-400 focus:outline-none transition-transform hover:scale-110">★</button>
+                                    <button type="button" onclick="setRating(5)" data-star="5" class="star-btn text-2xl sm:text-3xl text-amber-400 focus:outline-none transition-transform hover:scale-110">★</button>
+                                    <span id="rating-label" class="ml-2 text-xs font-bold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">5/5 Sangat Bagus</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <input 
+                                        type="text" 
+                                        id="reviewer-name" 
+                                        placeholder="Nama Anda (opsional, default: Wisatawan)" 
+                                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-coastal-600 focus:outline-none text-sm mb-3"
+                                    >
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tulis pengalaman:</label>
+                                    <textarea 
+                                        id="review-comment" 
+                                        rows="3" 
+                                        required
+                                        placeholder="Contoh: Tempatnya bagus untuk menikmati sunset dan bersantai." 
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-coastal-600 focus:outline-none text-sm"
+                                    ></textarea>
+                                </div>
+
+                                <!-- Tambah Foto (Sesuai Scene 11) -->
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                                    <div>
+                                        <label for="review-photo-input" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer transition-colors">
+                                            <span>📷 Tambah Foto</span>
+                                        </label>
+                                        <input type="file" id="review-photo-input" accept="image/*" onchange="previewReviewPhoto(event)" class="hidden">
+                                        <span id="review-photo-filename" class="text-xs text-slate-500 ml-2"></span>
+                                    </div>
+                                    
+                                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-coastal-600 hover:bg-coastal-700 text-white font-heading font-bold text-sm shadow-md shadow-coastal-600/20 transition-all cursor-pointer">
+                                        Kirim Review
+                                    </button>
+                                </div>
+                                <div id="review-photo-preview-box" class="hidden mt-3">
+                                    <img id="review-photo-preview" src="" alt="Preview Foto" class="h-24 w-32 object-cover rounded-xl border border-slate-200">
+                                </div>
+                            </form>
+
+                            <!-- Daftar Review Pengunjung -->
+                            <div id="reviews-list" class="space-y-4">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCENE 7: INFORMASI PENTING (Kolom Kanan 5) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm sticky top-24">
+                            <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mb-5 flex items-center gap-2">
+                                <span>ℹ️ Informasi Wisata</span>
+                            </h2>
+
+                            <ul class="space-y-4 text-sm">
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🎟️</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Harga Tiket</div>
+                                        <div id="info-ticket" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🕐</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Jam Operasional</div>
+                                        <div id="info-hours" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">📍</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Alamat / Lokasi</div>
+                                        <div id="info-address" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🚗</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Akses Menuju Lokasi</div>
+                                        <div id="info-access" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🅿️</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Parkir</div>
+                                        <div id="info-parking" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🚻</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Toilet</div>
+                                        <div id="info-toilet" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100">
+                                    <span class="text-xl shrink-0">🍜</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Tempat Makan Terdekat</div>
+                                        <div id="info-food" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <span class="text-xl shrink-0">📞</span>
+                                    <div>
+                                        <div class="font-bold text-slate-900">Kontak Pengelola</div>
+                                        <div id="info-contact" class="text-slate-600 mt-0.5"></div>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <!-- Catatan Penting Sesuai Scene 7 -->
+                            <div class="mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs leading-relaxed flex items-start gap-2.5">
+                                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <p class="italic">
+                                    Harga tiket dan jam operasional dapat berubah. Disarankan melakukan pengecekan sebelum berkunjung.
+                                </p>
+                            </div>
+
+                            <!-- CTA Petunjuk Arah Ulang -->
+                            <button onclick="openDirectionsModal()" class="w-full mt-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-heading font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <span>🧭 Lihat Rute & Petunjuk Arah</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 9: WISATA TERDEKAT -->
+                <section class="pt-6 border-t border-slate-200">
+                    <div class="mb-6">
+                        <span class="text-xs font-bold text-coastal-600 uppercase tracking-wider">Rekomendasi Sekitar</span>
+                        <h2 class="font-heading text-2xl font-extrabold text-slate-900 mt-1">
+                            📍 Wisata Terdekat dari <span id="nearby-source-name">Destinasi Ini</span>
+                        </h2>
+                        <p class="text-slate-500 text-sm mt-1">Tempat menarik lain di Kota Parepare yang lokasinya berdekatan</p>
+                    </div>
+
+                    <div id="nearby-destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Diisi via JS -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- VIEW 3: HALAMAN KHUSUS PETA WISATA (Menu Peta Wisata) -->
+        <div id="view-peta" class="view-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+                <div class="mb-6">
+                    <h1 class="font-heading text-3xl font-extrabold text-slate-900">🗺️ Peta Wisata Kota Parepare</h1>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">
+                        Eksplorasi seluruh 9 titik destinasi wisata Parepare langsung di Google Maps. Klik salah satu destinasi di samping untuk mengarahkan pin peta.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2.5 max-h-[560px] overflow-y-auto" id="fullpage-map-list">
+                        <!-- Diisi via JS -->
+                    </div>
+                    <div class="lg:col-span-8 bg-white p-3 rounded-3xl border border-slate-200 shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 font-bold text-xs">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                                <span id="full-gmaps-active-label">Google Maps: Monumen Cinta Sejati Habibie–Ainun</span>
+                            </span>
+                            <a id="full-gmaps-external" href="https://maps.app.goo.gl/15b7awUSwCVjod1L9" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-red-600 hover:text-red-800 flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition-colors">
+                                <span>Buka di Google Maps</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                        <div class="w-full h-[500px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                            <iframe 
+                                id="full-gmaps-iframe"
+                                src="https://maps.google.com/maps?q=Monumen+Cinta+Sejati+Habibie+Ainun+Parepare&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+                                class="w-full h-full border-0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Google Maps Layar Penuh Wisata Kota Parepare"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: FAVORIT SAYA (Scene 10) -->
+        <div id="view-favorit" class="view-section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-rose-600 font-bold text-xs uppercase tracking-wider mb-1">
+                            <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                            <span>Daftar Simpanan</span>
+                        </span>
+                        <h1 class="font-heading text-3xl font-extrabold text-slate-900">❤️ Favorit Saya</h1>
+                        <p class="text-slate-500 text-sm sm:text-base mt-1">
+                            Destinasi wisata Parepare yang telah Anda simpan untuk dikunjungi.
+                        </p>
+                    </div>
+                    <button onclick="navigateTo('beranda')" class="px-5 py-2.5 rounded-xl bg-coastal-600 hover:bg-coastal-700 text-white font-semibold text-sm self-start sm:self-auto transition-colors">
+                        + Tambah Wisata Lain
+                    </button>
+                </div>
+
+                <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <div id="favorites-empty" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-50 text-rose-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="heart" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Belum ada wisata favorit</h3>
+                    <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
+                        Tekan tombol <strong>♡ Simpan</strong> pada halaman detail destinasi untuk menyimpannya di daftar Favorit Saya.
+                    </p>
+                    <button onclick="navigateTo('beranda')" class="px-6 py-3 rounded-xl bg-coastal-600 hover:bg-coastal-700 text-white font-semibold text-sm transition-colors">
+                        Jelajahi 9 Destinasi Wisata
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: HALAMAN KHUSUS FAQ (Pertanyaan yang Sering Diajukan) -->
+        <div id="view-faq" class="view-section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="text-center mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-100 text-coastal-700 font-bold text-xs uppercase tracking-wider mb-3">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        <span>Pusat Bantuan Wisatawan</span>
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+                        ❓ Pertanyaan yang Sering Diajukan (FAQ)
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+                        Temukan jawaban cepat seputar tiket masuk, jam operasional, transportasi, hingga tips berwisata di Kota Parepare.
+                    </p>
+                </div>
+
+                <!-- Accordion Daftar FAQ -->
+                <div class="space-y-4" id="faq-accordion-list">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-base sm:text-lg hover:bg-sky-50/50 transition-colors cursor-pointer">
+                            <span>1. Apakah tempat wisata di Kota Parepare berbayar atau gratis?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-coastal-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-3">
+                            Mayoritas destinasi ikonik di Kota Parepare seperti <strong>Monumen Cinta Sejati Habibie–Ainun, Masjid Terapung B.J. Habibie, Anjungan Cempae, Tonrangeng River Side, Taman Mattirotasi, dan Museum B.J. Habibie</strong> gratis biaya masuk (pengunjung hanya membayar parkir kendaraan standar). Untuk wisata alam seperti <strong>Ladoma</strong> dikenakan tiket masuk terjangkau mulai Rp 10.000/orang.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-base sm:text-lg hover:bg-sky-50/50 transition-colors cursor-pointer">
+                            <span>2. Kapan waktu terbaik untuk berkunjung ke wisata pesisir Parepare?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-coastal-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-3">
+                            Waktu terbaik mengunjungi kawasan pesisir seperti <strong>Anjungan Cempae, Masjid Terapung B.J. Habibie, dan Taman Mattirotasi</strong> adalah pada sore hari mulai pukul <strong>16.30 hingga 18.30 WITA</strong> untuk menikmati panorama matahari terbenam (sunset) yang indah, lalu dilanjutkan wisata kuliner malam di <strong>Pasar Senggol</strong> atau <strong>Tonrangeng River Side</strong>.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-base sm:text-lg hover:bg-sky-50/50 transition-colors cursor-pointer">
+                            <span>3. Bagaimana cara menuju lokasi wisata di Parepare jika saya baru pertama kali datang?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-coastal-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-3">
+                            Jarak antar destinasi di Kota Parepare tergolong dekat (rata-rata hanya 5–15 menit berkendara dari pusat kota/Lapangan Andi Makkasau). Anda cukup membuka halaman detail destinasi di website ini lalu klik tombol <strong>🧭 Petunjuk Arah</strong> untuk melihat estimasi jarak, rute jalan, dan membuka navigasi langsung di Google Maps.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-base sm:text-lg hover:bg-sky-50/50 transition-colors cursor-pointer">
+                            <span>4. Apa saja jam operasional Museum B.J. Habibie dan Kebun Raya Jompie?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-coastal-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-3">
+                            <strong>Museum B.J. Habibie</strong> buka setiap hari pukul <strong>08.00 – 16.00 WITA</strong>, sedangkan <strong>Kebun Raya Jompie</strong> buka setiap hari pukul <strong>08.00 – 17.00 WITA</strong>. Disarankan datang pada pagi atau siang hari agar lebih leluasa menjelajahi seluruh area.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-slate-900 text-base sm:text-lg hover:bg-sky-50/50 transition-colors cursor-pointer">
+                            <span>5. Bagaimana cara menyimpan daftar tempat wisata yang ingin saya kunjungi?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-coastal-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-3">
+                            Anda dapat menekan ikon hati (<strong>🤍</strong>) di pojok kartu destinasi atau menekan tombol <strong>♡ Simpan</strong> pada halaman detail tempat wisata. Semua pilihan Anda otomatis tersimpan di menu <strong>❤️ Favorit</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Bawah FAQ -->
+                <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-sky-500 to-teal-500 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-lg sm:text-xl">Siap menjelajahi keindahan Kota Parepare?</h3>
+                        <p class="text-sky-50 text-xs sm:text-sm mt-1">Lihat daftar 9 destinasi utama atau cek titik lokasinya di Peta Wisata.</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <button onclick="navigateTo('destinasi')" class="px-5 py-3 rounded-xl bg-white text-coastal-700 hover:bg-sky-50 font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                            ⭐ Lihat Destinasi
+                        </button>
+                        <button onclick="navigateTo('peta')" class="px-5 py-3 rounded-xl bg-slate-900/30 hover:bg-slate-900/45 text-white border border-white/30 font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                            🗺️ Buka Peta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 6: TENTANG WEBSITE (Sesuai Struktur Menu Final: Tentang) -->
+        <div id="view-tentang" class="view-section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-coastal-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-coastal-600/25">
+                        <i data-lucide="compass" class="w-8 h-8"></i>
+                    </div>
+                    <h1 class="font-heading text-3xl font-extrabold text-slate-900 mb-3">
+                        Tentang Explore Parepare
+                    </h1>
+                    <p class="text-coastal-700 font-semibold text-lg mb-6">
+                        “Temukan Wisata, Nikmati Parepare”
+                    </p>
+                    
+                    <div class="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            <strong>Explore Parepare</strong> adalah platform panduan wisata digital yang dirancang untuk membantu wisatawan lokal maupun luar daerah dalam menjelajahi pesona Kota Parepare, Sulawesi Selatan.
+                        </p>
+                        <p>
+                            Website ini berfokus pada kemudahan akses informasi utama wisatawan: menemukan 9 destinasi ikonik Kota Parepare, membaca profil serta sejarah singkat setiap tempat, memantau lokasi melalui peta interaktif, mendapatkan petunjuk arah menuju lokasi, menemukan wisata terdekat, hingga menyimpan daftar favorit dan berbagi ulasan.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50">
+                            <div class="font-heading font-extrabold text-2xl text-coastal-600">9</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-1">Destinasi Wisata Utama</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50">
+                            <div class="font-heading font-extrabold text-2xl text-sunset-600">Interaktif</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-1">Peta & Petunjuk Arah</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50">
+                            <div class="font-heading font-extrabold text-2xl text-emerald-600">Praktis</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-1">Info Tiket, Jam & Fasilitas</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <button onclick="navigateTo('beranda')" class="px-6 py-3.5 rounded-2xl bg-coastal-600 hover:bg-coastal-700 text-white font-heading font-bold text-sm transition-colors cursor-pointer">
+                            Mulai Jelajahi Wisata
+                        </button>
+                        <button onclick="exportHtmlWithEmbeddedPhotos()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-sm transition-colors flex items-center gap-2 cursor-pointer">
+                            <span>💾 Simpan File Web Permanen (Dengan Foto)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== MODAL SCENE 8: PETUNJUK ARAH ==================== -->
+    <div id="directions-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative animate-[slideUp_0.25s_ease-out]">
+            <button onclick="closeDirectionsModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors" aria-label="Tutup">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-coastal-50 text-coastal-700 text-xs font-bold mb-3">
+                <span>🧭 Petunjuk Arah</span>
+            </div>
+
+            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">
+                Lokasi Anda → <span id="dir-dest-name" class="text-coastal-600">Anjungan Cempae</span>
+            </h3>
+            <p id="dir-dest-address" class="text-xs sm:text-sm text-slate-500 mb-6">
+                Watang Soreang, Kota Parepare
+            </p>
+
+            <!-- Ringkasan Jarak, Estimasi Waktu & Rute (Sesuai Scene 8) -->
+            <div class="space-y-3 mb-6">
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">📍</span>
+                        <span class="text-sm font-semibold text-slate-600">Jarak Perjalanan</span>
+                    </div>
+                    <span id="dir-distance" class="font-heading font-extrabold text-slate-900 text-base">± 3,2 km</span>
+                </div>
+
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">🚗</span>
+                        <span class="text-sm font-semibold text-slate-600">Estimasi Waktu</span>
+                    </div>
+                    <span id="dir-duration" class="font-heading font-extrabold text-slate-900 text-base">± 8 – 12 menit</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-coastal-50/70 border border-coastal-100">
+                    <div class="flex items-center gap-2 font-bold text-coastal-900 text-sm mb-1">
+                        <span>🛣️ Rute Perjalanan Disarankan</span>
+                    </div>
+                    <p id="dir-route" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Dari pusat Kota Parepare (Lapangan Andi Makkasau) arahkan kendaraan ke utara menyusuri Jl. Bau Massepe menuju kawasan pesisir Soreang.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Buka Navigasi (Google Maps External Link) -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="dir-gmaps-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-coastal-600 to-coastal-700 hover:from-coastal-700 hover:to-coastal-800 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-coastal-600/25 flex items-center justify-center gap-2 transition-all">
+                    <span>Buka Navigasi</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button onclick="closeDirectionsModal()" class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-coastal-600 text-white flex items-center justify-center">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-white text-base">Explore Parepare</div>
+                        <div class="text-xs text-slate-400">“Temukan Wisata, Nikmati Parepare”</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-5 text-xs font-medium">
+                    <button onclick="navigateTo('beranda')" class="hover:text-white transition-colors">Beranda</button>
+                    <button onclick="navigateTo('peta')" class="hover:text-white transition-colors">Peta Wisata</button>
+                    <button onclick="navigateTo('destinasi')" class="hover:text-white transition-colors">9 Destinasi</button>
+                    <button onclick="navigateTo('favorit')" class="hover:text-white transition-colors">Favorit</button>
+                    <button onclick="navigateTo('faq')" class="hover:text-white transition-colors">FAQ</button>
+                    <button onclick="navigateTo('tentang')" class="hover:text-white transition-colors">Tentang</button>
+                </div>
+
+                <div class="text-xs text-slate-500">
+                    © 2026 Explore Parepare. Panduan Wisata Kota Parepare.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // =========================================================================
+        // 1. DATABASE 9 DESTINASI UTAMA KOTA PAREPARE (Sesuai Data Terverifikasi)
+        // =========================================================================
+        const DESTINATIONS = [
+            {
+                id: "monumen-habibie-ainun",
+                name: "Monumen Cinta Sejati Habibie–Ainun",
+                shortTag: "Ikon Kota & Kisah Habibie–Ainun",
+                locationShort: "Lapangan Andi Makkasau, Parepare",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/0284c7/ffffff?text=Monumen+Cinta+Sejati+Habibie-Ainun",
+                lat: -4.012562,
+                lng: 119.622063,
+                gmapsQuery: "Monumen+Cinta+Sejati+Habibie+Ainun+Parepare",
+                mapsUrl: "https://maps.app.goo.gl/15b7awUSwCVjod1L9",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "24 Jam (Terbuka Umum)",
+                    location: "Lapangan Andi Makkasau",
+                    attraction: "Patung B.J. Habibie & Ainun",
+                    activity: "Foto, Bersantai & Olahraga"
+                },
+                profile: "Monumen Cinta Sejati Habibie–Ainun merupakan ikon kebanggaan Kota Parepare yang berdiri megah di kawasan Lapangan Andi Makkasau. Monumen ini menampilkan patung perunggu Presiden RI ke-3, Prof. Dr. Ing. B.J. Habibie bersama istri tercinta, Hasri Ainun Besari, yang dikelilingi air mancur dan taman kota yang asri.",
+                history: "Diresmikan pada 12 Mei 2015 oleh B.J. Habibie sendiri, monumen ini dibangun oleh Pemerintah Kota Parepare sebagai penghormatan atas kisah cinta abadi Habibie dan Ainun sekaligus mengenang Parepare sebagai kota kelahiran sang teknokrat dunia.",
+                attractionDesc: "Patung ikonik Habibie–Ainun dengan latar air mancur menari dan lampu hias cantik saat sore hingga malam hari.",
+                activitiesDesc: "Berfoto bersama keluarga, jalan santai, olahraga ringan di sekitar Lapangan Andi Makkasau, hingga wisata kuliner malam di sekitarnya.",
+                condition: "Terawat dengan baik, berada di ruang terbuka hijau pusat kota dengan jalur pejalan kaki yang nyaman.",
+                tips: "Waktu terbaik berkunjung adalah sore menjelang senja (pukul 16.30–18.30 WITA) saat cuaca teduh dan lampu taman mulai menyala.",
+                details: {
+                    ticket: "Gratis (Hanya biaya parkir kendaraan standar)",
+                    hours: "24 Jam setiap hari",
+                    address: "Jl. Karaeng Burane, Mallusetasi, Kec. Ujung, Kota Parepare",
+                    access: "Sangat mudah diakses kendaraan roda dua maupun roda empat tepat di pusat kota",
+                    parking: "Tersedia area parkir luas di sekeliling Lapangan Andi Makkasau",
+                    toilet: "Tersedia fasilitas toilet umum di area taman lapangan",
+                    food: "Dikelilingi pusat kuliner Lapangan Andi Makkasau, kedai kopi, dan warung Palekko",
+                    contact: "Dinas Kepemudaan, Olahraga dan Pariwisata Kota Parepare"
+                },
+                directions: {
+                    distance: "± 0,5 km dari Pusat Kota",
+                    duration: "± 2 – 5 menit",
+                    route: "Berada tepat di jantung Kota Parepare (Lapangan Andi Makkasau), dapat langsung dijangkau melalui Jl. Bau Massepe atau Jl. Karaeng Burane."
+                },
+                nearbyIds: ["museum-bj-habibie", "taman-mattirotasi", "masjid-terapung", "pasar-senggol"]
+            },
+            {
+                id: "masjid-terapung",
+                name: "Masjid Terapung B.J. Habibie",
+                shortTag: "Wisata Religi & Ikon Pesisir Teluk",
+                locationShort: "Pesisir Jl. Mattirotasi, Parepare",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/0ea5e9/ffffff?text=Masjid+Terapung+BJ+Habibie",
+                lat: -4.02218,
+                lng: 119.61942,
+                gmapsQuery: "Masjid+Terapung+BJ+Habibie+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Masjid+Terapung+BJ+Habibie+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "24 Jam (Waktu Ibadah & Kunjungan)",
+                    location: "Pesisir Mattirotasi, Ujung",
+                    attraction: "Arsitektur Kubah di Atas Laut",
+                    activity: "Ibadah, Foto & Nikmati Sunset"
+                },
+                profile: "Masjid Terapung B.J. Habibie adalah destinasi wisata religi sekaligus landmark modern yang berdiri megah di atas perairan Teluk Parepare. Kubahnya yang berkilau memadukan warna emas, hijau, dan biru serta diapit dua menara menjulang.",
+                history: "Pembangunan masjid ini diinisiasi sebagai bentuk penghormatan atas jasa-jasa B.J. Habibie bagi bangsa Indonesia serta menjadi kebanggaan masyarakat pesisir Kota Parepare.",
+                attractionDesc: "Bangunan masjid yang tampak mengapung di atas laut dengan pelataran luas menghadap langsung ke pemandangan Teluk Parepare.",
+                activitiesDesc: "Melaksanakan ibadah shalat, bersantai di pelataran tepi laut, menyaksikan matahari terbenam, dan berfoto dengan latar kubah megah.",
+                condition: "Sangat bersih, modern, sejuk dengan semilir angin laut, dan ramah untuk keluarga.",
+                tips: "Gunakan pakaian yang sopan dan menutup aurat saat memasuki area masjid. Waktu paling memukau adalah menjelang Maghrib.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "24 Jam (Terbuka untuk jamaah dan pengunjung)",
+                    address: "Jl. Mattirotasi, Labukkang, Kec. Ujung, Kota Parepare",
+                    access: "Terletak di jalur utama pesisir Jl. Mattirotasi, sangat mudah dilalui mobil maupun motor",
+                    parking: "Area parkir luas tersedia di pelataran depan masjid",
+                    toilet: "Tersedia tempat wudhu dan toilet bersih terpisah pria & wanita",
+                    food: "Banyak kafe dan warung makan tepi laut di sepanjang koridor Mattirotasi",
+                    contact: "Pengurus Masjid Terapung B.J. Habibie Parepare"
+                },
+                directions: {
+                    distance: "± 1,6 km dari Pusat Kota",
+                    duration: "± 4 – 7 menit",
+                    route: "Dari Lapangan Andi Makkasau arahkan kendaraan ke selatan menyusuri pesisir Jl. Mattirotasi hingga melihat kubah megah di tepi teluk."
+                },
+                nearbyIds: ["taman-mattirotasi", "monumen-habibie-ainun", "museum-bj-habibie", "tonrangeng-riverside"]
+            },
+            {
+                id: "anjungan-cempae",
+                name: "Anjungan Cempae",
+                shortTag: "Panorama Teluk & Spot Sunset Favorit",
+                locationShort: "Pesisir Pantai Cempae, Soreang",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/f97316/ffffff?text=Anjungan+Cempae+Parepare",
+                lat: -3.99352,
+                lng: 119.62791,
+                gmapsQuery: "Anjungan+Cempae+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Anjungan+Cempae+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "24 Jam",
+                    location: "Watang Soreang, Parepare",
+                    attraction: "Anjungan Tepi Laut & Sunset",
+                    activity: "Jalan Santai, Kuliner & Foto"
+                },
+                profile: "Anjungan Cempae merupakan ruang publik tepi pantai modern di kawasan utara Parepare yang menawarkan pemandangan laut lepas Teluk Parepare dan perahu-perahu nelayan yang bersandar cantik.",
+                history: "Kawasan pesisir Cempae ditata ulang oleh Pemerintah Kota Parepare menjadi ruang terbuka publik yang estetik dan ramah keluarga sebagai ikon baru wisata bahari perkotaan.",
+                attractionDesc: "Pelataran warna-warni yang menjorok ke tepi laut, jalur jogging, serta panorama matahari terbenam yang memukau.",
+                activitiesDesc: "Menikmati sunset sore hari, berburu foto instagenic, berolahraga pagi/sore, serta mencicipi jajanan UMKM lokal.",
+                condition: "Tertata rapi, bersih, memiliki area duduk tepi pantai, dan ramai dikunjungi warga pada sore hingga malam hari.",
+                tips: "Datanglah sekitar pukul 17.00 WITA untuk mendapatkan momen langit jingga terbaik di atas Teluk Parepare.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "24 Jam setiap hari",
+                    address: "Jl. Mattirotasi / Pesisir Watang Soreang, Kec. Soreang, Kota Parepare",
+                    access: "Mudah diakses lewat jalur utama menuju arah utara kota (jalan poros Pinrang)",
+                    parking: "Tersedia kantong parkir di sepanjang area luar anjungan",
+                    toilet: "Tersedia fasilitas toilet umum di kawasan anjungan",
+                    food: "Deretan lapak kuliner UMKM, sari laut, pisang epe, dan minuman segar",
+                    contact: "Dinas Kepemudaan, Olahraga dan Pariwisata Kota Parepare"
+                },
+                directions: {
+                    distance: "± 3,2 km dari Pusat Kota",
+                    duration: "± 8 – 12 menit",
+                    route: "Dari pusat Kota Parepare berkendara ke arah utara menyusuri Jl. Bau Massepe menuju kawasan pesisir Watang Soreang."
+                },
+                nearbyIds: ["kebun-raya-jompie", "pasar-senggol", "monumen-habibie-ainun", "museum-bj-habibie"]
+            },
+            {
+                id: "tonrangeng-riverside",
+                name: "Tonrangeng River Side",
+                shortTag: "Wisata Tepi Sungai & Kuliner Malam",
+                locationShort: "Sungai Karajae, Bacukiki Barat",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/0d9488/ffffff?text=Tonrangeng+River+Side",
+                lat: -4.04195,
+                lng: 119.62482,
+                gmapsQuery: "Tonrangeng+River+Side+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Tonrangeng+River+Side+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "15.00 – 23.00 WITA",
+                    location: "Lumpue, Bacukiki Barat",
+                    attraction: "Tepi Sungai Karajae & Jembatan",
+                    activity: "Kulineran, Nongkrong & Foto"
+                },
+                profile: "Tonrangeng River Side adalah kawasan wisata tepi sungai (waterfront) yang menyuguhkan panorama pertemuan Sungai Karajae dengan perbukitan hijau serta ikon tulisan besar Tonrangeng River Side di tepian air.",
+                history: "Dikembangkan untuk menghidupkan kawasan pesisir selatan Parepare sekaligus menjadi lokasi utama perhelatan tahunan Festival Salo Karajae.",
+                attractionDesc: "Pemandangan tepi sungai yang tenang, jembatan ikonik, serta suasana santai dengan deretan kafe dan rumah makan.",
+                activitiesDesc: "Bersantai bersama teman dan keluarga, menikmati hidangan laut dan kopi, serta berfoto di depan tulisan ikonik Tonrangeng River Side.",
+                condition: "Nyaman, berangin sepoi-sepoi dari aliran sungai, dan semarak dengan lampu-lampu saat malam hari.",
+                tips: "Sangat cocok dikunjungi saat sore menjelang malam untuk menikmati suasana santai sambil bersantap malam.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "Terbuka 24 Jam (Kafe & kuliner ramai pukul 16.00 – 23.00 WITA)",
+                    address: "Jl. Tonrangeng, Kel. Lumpue, Kec. Bacukiki Barat, Kota Parepare",
+                    access: "Dapat ditempuh dengan mobil atau motor dari pusat kota ke arah selatan menuju RSUD Andi Makkasau",
+                    parking: "Area parkir tersedia di sepanjang tepi kawasan",
+                    toilet: "Tersedia di area kafe dan fasilitas umum sekitar lokasi",
+                    food: "Banyak pilihan kafe modern, warung sari laut, dan jajanan lokal",
+                    contact: "Disporapar Kota Parepare"
+                },
+                directions: {
+                    distance: "± 4,5 km dari Pusat Kota",
+                    duration: "± 10 – 14 menit",
+                    route: "Dari pusat kota melaju ke arah selatan melalui Jl. Bau Massepe / Jl. Mattirotasi menuju jembatan Sungai Karajae."
+                },
+                nearbyIds: ["masjid-terapung", "taman-mattirotasi", "ladoma", "monumen-habibie-ainun"]
+            },
+            {
+                id: "pasar-senggol",
+                name: "Pasar Senggol Parepare",
+                shortTag: "Pusat Belanja & Wisata Kuliner Malam",
+                locationShort: "Jl. Pinggir Laut, Kec. Ujung",
+                rating: 4.6,
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/9333ea/ffffff?text=Pasar+Senggol+Parepare",
+                lat: -4.00684,
+                lng: 119.62145,
+                gmapsQuery: "Pasar+Senggol+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Pasar+Senggol+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "16.00 – 23.00 WITA",
+                    location: "Jl. Pinggir Laut, Ujung",
+                    attraction: "Pasar Rakyat & Kuliner Malam",
+                    activity: "Belanja Oleh-Oleh & Kuliner"
+                },
+                profile: "Pasar Senggol Parepare merupakan pusat keramaian belanja rakyat dan surga kuliner malam yang legendaris di tepi laut Kota Parepare.",
+                history: "Sudah menjadi denyut nadi perekonomian rakyat Parepare selama puluhan tahun, tempat warga lokal dan pelancong berburu pakaian, aksesoris, hingga hidangan khas Sulawesi Selatan.",
+                attractionDesc: "Suasana pasar malam yang meriah di tepi pantai dengan ratusan lapak pedagang dan beragam kuliner khas.",
+                activitiesDesc: "Berburu kuliner lokal (pisang epe, jalangkote, coto, sari laut), belanja pakaian dan buah tangan dengan harga terjangkau.",
+                condition: "Ramai, hidup, dan penuh interaksi khas pasar rakyat pesisir.",
+                tips: "Bawa uang tunai pecahan kecil untuk memudahkan transaksi di lapak-lapak pedagang dan jaga barang bawaan Anda saat suasana ramai.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "Mulai ramai pukul 16.30 hingga 23.00 WITA",
+                    address: "Jl. Pinggir Laut, Mallusetasi, Kec. Ujung, Kota Parepare",
+                    access: "Berada dekat Pelabuhan Nusantara dan pusat kota, mudah dijangkau kendaraan maupun berjalan kaki",
+                    parking: "Tersedia area parkir motor dan mobil di sekitar pintu gerbang pasar",
+                    toilet: "Tersedia toilet umum di area pasar",
+                    food: "Surga kuliner malam: pisang epe, bakso, nasi goreng, sari laut, dan aneka es",
+                    contact: "UPTD Pasar Dinas Perdagangan Kota Parepare"
+                },
+                directions: {
+                    distance: "± 1,0 km dari Pusat Kota",
+                    duration: "± 3 – 5 menit",
+                    route: "Dari Lapangan Andi Makkasau arahkan kendaraan ke barat menuju tepi laut / dekat Pelabuhan Nusantara."
+                },
+                nearbyIds: ["museum-bj-habibie", "monumen-habibie-ainun", "anjungan-cempae", "taman-mattirotasi"]
+            },
+            {
+                id: "taman-mattirotasi",
+                name: "Taman Mattirotasi",
+                shortTag: "Taman Tepi Pantai & Jalur Santai",
+                locationShort: "Jl. Mattirotasi, Labukkang",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/ec4899/ffffff?text=Taman+Mattirotasi+Parepare",
+                lat: -4.01891,
+                lng: 119.62011,
+                gmapsQuery: "Taman+Mattirotasi+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Taman+Mattirotasi+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "24 Jam",
+                    location: "Jl. Mattirotasi, Ujung",
+                    attraction: "Taman Pesisir & Lampu Hias",
+                    activity: "Jogging, Santai & Kuliner Sore"
+                },
+                profile: "Taman Mattirotasi membentang indah di sepanjang garis pantai selatan pusat Kota Parepare, menjadi tempat favorit warga untuk berolahraga pagi, bersantai sore, dan menikmati panorama teluk.",
+                history: "Merupakan salah satu ruang terbuka hijau pesisir tertua dan paling ikonik di Parepare yang terus dipercantik dengan instalasi seni dan lampu taman warna-warni.",
+                attractionDesc: "Monumen artistik tepi laut, jalur pejalan kaki yang rindang, serta pemandangan matahari terbenam tanpa halangan.",
+                activitiesDesc: "Jalan santai, jogging, duduk santai menikmati angin laut, berfoto di spot lampu neon malam hari, serta jajan kuliner ringan.",
+                condition: "Bersih, sejuk dengan pepohonan pesisir, dan terang oleh lampu hias saat malam hari.",
+                tips: "Nikmati suasana senja sambil mencicipi pisang epe hangat di sekitar taman.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "24 Jam setiap hari",
+                    address: "Jl. Mattirotasi, Kel. Labukkang, Kec. Ujung, Kota Parepare",
+                    access: "Terletak di jalan utama tepi pantai yang menghubungkan pusat kota dengan Parepare bagian selatan",
+                    parking: "Tersedia area parkir di sisi jalan taman",
+                    toilet: "Tersedia fasilitas toilet umum di beberapa titik taman",
+                    food: "Banyak pedagang jajanan sore dan kafe di seberang jalan taman",
+                    contact: "Dinas Lingkungan Hidup / Disporapar Kota Parepare"
+                },
+                directions: {
+                    distance: "± 1,2 km dari Pusat Kota",
+                    duration: "± 3 – 6 menit",
+                    route: "Dari Lapangan Andi Makkasau bergerak ke arah selatan menyusuri jalan tepi pantai Jl. Mattirotasi."
+                },
+                nearbyIds: ["masjid-terapung", "monumen-habibie-ainun", "museum-bj-habibie", "tonrangeng-riverside"]
+            },
+            {
+                id: "museum-bj-habibie",
+                name: "Museum B.J. Habibie",
+                shortTag: "Wisata Sejarah & Rumah Kelahiran",
+                locationShort: "Jl. Alwi Abdul Jalil Habibie, Ujung",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/2563eb/ffffff?text=Museum+BJ+Habibie+Parepare",
+                lat: -4.00912,
+                lng: 119.62189,
+                gmapsQuery: "Museum+BJ+Habibie+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Museum+BJ+Habibie+Parepare",
+                mainInfo: {
+                    ticket: "Gratis",
+                    hours: "08.00 – 16.00 WITA",
+                    location: "Jl. Alwi Abdul Jalil Habibie",
+                    attraction: "Koleksi & Rumah Masa Kecil Habibie",
+                    activity: "Wisata Edukasi & Sejarah"
+                },
+                profile: "Museum B.J. Habibie adalah satu-satunya museum khusus B.J. Habibie di Indonesia yang berdiri tepat di samping rumah kelahiran Presiden RI ke-3 tersebut di Kota Parepare.",
+                history: "Dibangun di lokasi rumah masa kecil tempat B.J. Habibie dilahirkan pada 25 Juni 1936 dan pertama kali terinspirasi menciptakan pesawat terbang.",
+                attractionDesc: "Arsitektur bangunan klasik modern dua lantai yang menyimpan dokumentasi perjalanan hidup, karya teknologi dirgantara, dan memorabilia B.J. Habibie.",
+                activitiesDesc: "Belajar sejarah inspiratif sang Bapak Teknologi Indonesia, melihat koleksi foto dan karya, serta berfoto di depan gedung museum.",
+                condition: "Terawat rapi, edukatif, tenang, dan sangat cocok untuk wisata keluarga maupun pelajar.",
+                tips: "Berkunjunglah pada jam kerja pagi atau siang hari agar dapat mengeksplorasi seluruh bagian museum dengan leluasa.",
+                details: {
+                    ticket: "Gratis",
+                    hours: "Senin – Minggu, pukul 08.00 – 16.00 WITA",
+                    address: "Jl. Alwi Abdul Jalil Habibie, Mallusetasi, Kec. Ujung, Kota Parepare",
+                    access: "Sangat strategis di pusat kota dekat Pelabuhan Nusantara Parepare",
+                    parking: "Tersedia area parkir kendaraan di halaman dan sekitar museum",
+                    toilet: "Tersedia toilet bersih di dalam area museum",
+                    food: "Dekat dengan berbagai rumah makan dan kedai kopi di pusat kota",
+                    contact: "Dinas Pendidikan dan Kebudayaan Kota Parepare"
+                },
+                directions: {
+                    distance: "± 0,7 km dari Pusat Kota",
+                    duration: "± 2 – 4 menit",
+                    route: "Dari Lapangan Andi Makkasau menuju Jl. Bau Massepe lalu belok ke Jl. Alwi Abdul Jalil Habibie (arah Pelabuhan Nusantara)."
+                },
+                nearbyIds: ["monumen-habibie-ainun", "pasar-senggol", "taman-mattirotasi", "masjid-terapung"]
+            },
+            {
+                id: "kebun-raya-jompie",
+                name: "Kebun Raya Jompie",
+                shortTag: "Hutan Kota, Konservasi & Menara Pandang",
+                locationShort: "Jl. Industri Kecil, Bukit Harapan",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/16a34a/ffffff?text=Kebun+Raya+Jompie+Parepare",
+                lat: -3.99785,
+                lng: 119.63842,
+                gmapsQuery: "Kebun+Raya+Jompie+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Kebun+Raya+Jompie+Parepare",
+                mainInfo: {
+                    ticket: "Gratis / Terjangkau",
+                    hours: "08.00 – 17.00 WITA",
+                    location: "Bukit Harapan, Soreang",
+                    attraction: "Hutan Kota & Menara Pandang",
+                    activity: "Trekking Ringan, Edukasi & Foto"
+                },
+                profile: "Kebun Raya Jompie merupakan kawasan konservasi tumbuhan seluas ±13,5 hektare yang berfungsi sebagai paru-paru hijau sekaligus destinasi wisata alam dan edukasi di perbukitan Kota Parepare.",
+                history: "Diresmikan sebagai kebun raya daerah yang mengoleksi lebih dari 1.000 jenis flora khas Sulawesi termasuk pohon langka Eboni dan berbagai spesies anggrek.",
+                attractionDesc: "Suasana hutan yang rimbun dan sejuk, jembatan kanopi, taman tematik, serta menara pandang dengan panorama Kota Parepare dan teluk dari ketinggian.",
+                activitiesDesc: "Jalan santai di bawah pepohonan rindang, wisata edukasi botani dengan pemindai informasi tanaman, piknik keluarga, dan melihat pemandangan kota dari menara.",
+                condition: "Asri, udara sejuk dan segar, dilengkapi jalur pejalan kaki dan gazebo peristirahatan.",
+                tips: "Gunakan alas kaki yang nyaman untuk berjalan kaki dan datanglah pada pagi hari untuk udara paling segar.",
+                details: {
+                    ticket: "Gratis (Biaya parkir standar kendaraan)",
+                    hours: "Setiap hari, pukul 08.00 – 17.00 WITA",
+                    address: "Jl. Industri Kecil, Kel. Bukit Harapan, Kec. Soreang, Kota Parepare",
+                    access: "Dapat ditempuh sekitar 10 menit berkendara dari pusat kota menuju kawasan perbukitan Soreang",
+                    parking: "Area parkir tersedia di gerbang utama Kebun Raya Jompie",
+                    toilet: "Tersedia fasilitas toilet umum dan musholla di area utama",
+                    food: "Disarankan membawa bekal minum ringan; warung makan tersedia di jalan utama menuju lokasi",
+                    contact: "UPTD Kebun Raya Jompie / Dinas Lingkungan Hidup Kota Parepare"
+                },
+                directions: {
+                    distance: "± 3,8 km dari Pusat Kota",
+                    duration: "± 10 – 15 menit",
+                    route: "Dari pusat kota arahkan kendaraan ke utara menuju Kecamatan Soreang lalu berbelok ke timur memasuki Jl. Industri Kecil hingga gerbang Kebun Raya Jompie."
+                },
+                nearbyIds: ["anjungan-cempae", "ladoma", "monumen-habibie-ainun", "pasar-senggol"]
+            },
+            {
+                id: "ladoma",
+                name: "Ladoma (Lembah Doa & Wisata Alam)",
+                shortTag: "Wisata Alam, Camping & Suasana Sejuk",
+                locationShort: "Kawasan Perbukitan Bacukiki, Parepare",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80",
+                fallbackImage: "https://placehold.co/900x550/15803d/ffffff?text=Wisata+Alam+Ladoma+Parepare",
+                lat: -4.02865,
+                lng: 119.65621,
+                gmapsQuery: "Wisata+Alam+Ladoma+Parepare",
+                mapsUrl: "https://maps.google.com/?q=Ladoma+Parepare",
+                mainInfo: {
+                    ticket: "Mulai Rp 10.000",
+                    hours: "08.00 – 21.00 WITA",
+                    location: "Perbukitan Bacukiki, Parepare",
+                    attraction: "Camping Ground & Lembah Hijau",
+                    activity: "Camping, Piknik & Kumpul Keluarga"
+                },
+                profile: "Ladoma adalah destinasi wisata alam bernuansa lembah hijau dan aliran sungai berbatu di kawasan perbukitan Parepare yang populer sebagai lokasi camping, piknik keluarga, dan melepas penat dari hiruk-pikuk kota.",
+                history: "Berkembang dari ruang terbuka alam perbukitan Bacukiki menjadi salah satu spot rekreasi alam dan perkemahan favorit komunitas maupun keluarga di Parepare.",
+                attractionDesc: "Dek kayu di tepi aliran sungai berbatu, area tenda camping di bawah pepohonan rindang, serta lampu-lampu hangat saat senja dan malam hari.",
+                activitiesDesc: "Camping bersama teman atau keluarga, memasak santai di alam terbuka, menikmati udara pegunungan, dan berfoto dengan latar alam.",
+                condition: "Alami, sejuk, dikelilingi pepohonan hijau dan gemericik air sungai.",
+                tips: "Bawa jaket hangat jika berencana berkemah atau berkunjung hingga malam hari, serta jaga selalu kebersihan alam sekitar.",
+                details: {
+                    ticket: "Tiket masuk mulai Rp 10.000 / orang (paket camping menyesuaikan fasilitas)",
+                    hours: "08.00 – 21.00 WITA (24 Jam bagi peserta camping)",
+                    address: "Kawasan Lembah Bacukiki, Kec. Bacukiki, Kota Parepare",
+                    access: "Dapat diakses menggunakan motor maupun mobil melalui jalur menuju Kecamatan Bacukiki",
+                    parking: "Tersedia area parkir kendaraan di sekitar pintu masuk kawasan",
+                    toilet: "Tersedia fasilitas toilet sederhana dan area bilas",
+                    food: "Tersedia kedai minuman/makanan ringan serta area khusus memasak bagi pengunjung",
+                    contact: "Pengelola Wisata Alam Ladoma Parepare"
+                },
+                directions: {
+                    distance: "± 6,5 km dari Pusat Kota",
+                    duration: "± 15 – 20 menit",
+                    route: "Dari pusat Kota Parepare arahkan kendaraan ke timur melalui Jl. Jenderal Sudirman menuju kawasan perbukitan Kecamatan Bacukiki."
+                },
+                nearbyIds: ["kebun-raya-jompie", "tonrangeng-riverside", "monumen-habibie-ainun", "masjid-terapung"]
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI (Penyimpanan Lokal Favorit, Foto Kustom & Ulasan)
+        // =========================================================================
+        let currentDestinationId = DESTINATIONS[0].id;
+        let selectedRating = 5;
+        let pendingReviewPhoto = null;
+
+        let favorites = [];
+        let reviewsByDest = {};
+        let customPhotos = {};
+
+        try {
+            favorites = JSON.parse(localStorage.getItem('explore_parepare_favorites')) || [];
+        } catch (e) {
+            favorites = [];
+        }
+
+        try {
+            reviewsByDest = JSON.parse(localStorage.getItem('explore_parepare_reviews')) || {};
+        } catch (e) {
+            reviewsByDest = {};
+        }
+
+        // =========================================================================
+        // PENYIMPANAN PERMANEN FOTO (IndexedDB + LocalStorage Fallback)
+        // =========================================================================
+        const PHOTO_DB_NAME = 'ExplorePareparePhotosDB';
+        const PHOTO_STORE_NAME = 'destination_photos';
+
+        function openPhotoDatabase() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB tidak didukung'));
+                    return;
+                }
+                const request = indexedDB.open(PHOTO_DB_NAME, 1);
+                request.onupgradeneeded = function(e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(PHOTO_STORE_NAME)) {
+                        db.createObjectStore(PHOTO_STORE_NAME);
+                    }
+                };
+                request.onsuccess = function(e) {
+                    resolve(e.target.result);
+                };
+                request.onerror = function(e) {
+                    reject(e.target.error);
+                };
+            });
+        }
+
+        async function savePhotoToIndexedDB(destId, dataUrl) {
+            try {
+                const db = await openPhotoDatabase();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+                    const store = tx.objectStore(PHOTO_STORE_NAME);
+                    store.put(dataUrl, destId);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (err) {
+                console.warn('IndexedDB save fallback:', err);
+                return false;
+            }
+        }
+
+        async function loadAllPhotosFromIndexedDB() {
+            try {
+                const db = await openPhotoDatabase();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(PHOTO_STORE_NAME, 'readonly');
+                    const store = tx.objectStore(PHOTO_STORE_NAME);
+                    const req = store.openCursor();
+                    const loaded = {};
+                    req.onsuccess = function(e) {
+                        const cursor = e.target.result;
+                        if (cursor) {
+                            loaded[cursor.key] = cursor.value;
+                            cursor.continue();
+                        } else {
+                            resolve(loaded);
+                        }
+                    };
+                    req.onerror = () => resolve({});
+                });
+            } catch (err) {
+                return {};
+            }
+        }
+
+        try {
+            customPhotos = JSON.parse(localStorage.getItem('explore_parepare_custom_photos')) || {};
+            DESTINATIONS.forEach(d => {
+                if (customPhotos[d.id]) {
+                    d.image = customPhotos[d.id];
+                }
+            });
+        } catch (e) {
+            customPhotos = {};
+        }
+
+        async function handleUploadDestinationPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 1000;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    customPhotos[currentDestinationId] = compressedDataUrl;
+
+                    // Simpan ke IndexedDB (kapasitas besar & permanen di browser)
+                    await savePhotoToIndexedDB(currentDestinationId, compressedDataUrl);
+
+                    // Simpan juga cadangan ke localStorage jika masih muat
+                    try {
+                        localStorage.setItem('explore_parepare_custom_photos', JSON.stringify(customPhotos));
+                    } catch (err) {
+                        // Jika localStorage penuh, IndexedDB tetap aman menyimpan semuanya
+                    }
+
+                    const dest = DESTINATIONS.find(d => d.id === currentDestinationId);
+                    if (dest) {
+                        dest.image = compressedDataUrl;
+                        document.getElementById('detail-image').src = compressedDataUrl;
+                        const searchVal = document.getElementById('search-input')?.value || '';
+                        handleSearch(searchVal);
+                        showToast(`✅ Foto "${dest.name}" berhasil disimpan permanen!`);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        // Menyimpan seluruh halaman HTML beserta foto yang sudah diunggah ke dalam satu file permanen
+        function exportHtmlWithEmbeddedPhotos() {
+            try {
+                let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const photoMapJson = JSON.stringify(customPhotos);
+                const injectScript = `<script>window.__EMBEDDED_CUSTOM_PHOTOS__ = ${photoMapJson};<\/script>\n</body>`;
+                htmlSource = htmlSource.replace('</body>', injectScript);
+
+                const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'explore-parepare-permanen.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('💾 File website dengan semua foto permanen berhasil disimpan!');
+            } catch (err) {
+                showToast('⚠️ Gagal mengekspor file website.');
+            }
+        }
+
+        function saveFavoritesToStorage() {
+            try {
+                localStorage.setItem('explore_parepare_favorites', JSON.stringify(favorites));
+            } catch (e) {
+                console.warn('Gagal menyimpan favorit:', e);
+            }
+            updateFavoriteBadges();
+        }
+
+        function saveReviewsToStorage() {
+            try {
+                localStorage.setItem('explore_parepare_reviews', JSON.stringify(reviewsByDest));
+            } catch (e) {
+                console.warn('Gagal menyimpan ulasan:', e);
+            }
+        }
+
+        // =========================================================================
+        // 4. NAVIGASI & RENDERING UTAMA
+        // =========================================================================
+        function navigateTo(viewName) {
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(v => v.classList.add('hidden'));
+
+            const activeView = document.getElementById(`view-${viewName}`);
+            if (activeView) {
+                activeView.classList.remove('hidden');
+            } else {
+                document.getElementById('view-beranda').classList.remove('hidden');
+            }
+
+            if (viewName === 'destinasi') {
+                const searchVal = document.getElementById('search-input')?.value || '';
+                if (!searchVal.trim()) {
+                    renderDestinationsGrid(DESTINATIONS);
+                }
+            } else if (viewName === 'favorit') {
+                renderFavoritesView();
+            } else if (viewName === 'peta') {
+                renderMapLists();
+            }
+
+            updateActiveNav(viewName);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateActiveNav(viewName) {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const navKey = btn.getAttribute('data-nav');
+                if (navKey === viewName) {
+                    btn.classList.add('text-coastal-700', 'bg-coastal-50', 'font-semibold');
+                    btn.classList.remove('text-slate-600', 'font-medium');
+                } else {
+                    btn.classList.remove('text-coastal-700', 'bg-coastal-50', 'font-semibold');
+                    btn.classList.add('text-slate-600', 'font-medium');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleFaqItem(buttonEl) {
+            const answerEl = buttonEl.nextElementSibling;
+            const iconEl = buttonEl.querySelector('svg, i');
+            if (!answerEl) return;
+
+            const isHidden = answerEl.classList.contains('hidden');
+            answerEl.classList.toggle('hidden');
+            if (iconEl) {
+                iconEl.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        function focusSearch() {
+            navigateTo('beranda');
+            setTimeout(() => {
+                const searchBox = document.getElementById('scene-beranda-search');
+                const input = document.getElementById('search-input');
+                if (searchBox) searchBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (input) input.focus();
+            }, 100);
+        }
+
+        function scrollToExplore() {
+            const searchBox = document.getElementById('scene-beranda-search');
+            if (searchBox) {
+                searchBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function filterDestinationsList(query) {
+            const q = (query || '').trim().toLowerCase();
+            if (!q) return DESTINATIONS;
+            return DESTINATIONS.filter(d =>
+                d.name.toLowerCase().includes(q) ||
+                d.locationShort.toLowerCase().includes(q) ||
+                d.shortTag.toLowerCase().includes(q) ||
+                d.profile.toLowerCase().includes(q)
+            );
+        }
+
+        function handleSearch(query) {
+            const clearBtn = document.getElementById('clear-search-btn');
+            const instantBox = document.getElementById('instant-search-results');
+            const destResetBtn = document.getElementById('dest-page-reset-btn');
+            const heading = document.getElementById('destinations-heading');
+            const subheading = document.getElementById('destinations-subheading');
+
+            const trimmed = (query || '').trim();
+            const filtered = filterDestinationsList(trimmed);
+
+            if (trimmed.length > 0) {
+                if (clearBtn) clearBtn.classList.remove('hidden');
+                if (destResetBtn) destResetBtn.classList.remove('hidden');
+                if (heading) heading.textContent = `🔍 Hasil Pencarian: "${trimmed}"`;
+                if (subheading) subheading.textContent = `Ditemukan ${filtered.length} destinasi wisata yang cocok`;
+
+                // Tampilkan daftar hasil cepat langsung di bawah kotak pencarian Beranda
+                if (instantBox) {
+                    if (filtered.length > 0) {
+                        instantBox.innerHTML = filtered.map(d => `
+                            <button type="button" onclick="openDestinationDetail('${d.id}')" class="w-full px-4 py-3 hover:bg-sky-50 flex items-center justify-between gap-3 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="${d.image}" onerror="this.src='${d.fallbackImage}'" alt="${d.name}" class="w-11 h-11 rounded-xl object-cover shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="font-heading font-bold text-slate-900 text-sm truncate">${d.name}</div>
+                                        <div class="text-xs text-slate-500 truncate">📍 ${d.locationShort} • 🎟️ ${d.mainInfo.ticket}</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-coastal-600 shrink-0">Lihat →</span>
+                            </button>
+                        `).join('') + `
+                            <button type="button" onclick="executeSearchAndNavigate()" class="w-full py-2.5 bg-sky-50/80 hover:bg-sky-100 text-center text-xs font-bold text-coastal-700 cursor-pointer">
+                                Lihat semua ${filtered.length} hasil di Lembaran Destinasi →
+                            </button>
+                        `;
+                    } else {
+                        instantBox.innerHTML = `
+                            <div class="px-4 py-4 text-center text-xs text-slate-500">
+                                Tidak ada destinasi wisata dengan kata kunci "<strong>${trimmed}</strong>".
+                            </div>
+                        `;
+                    }
+                    instantBox.classList.remove('hidden');
+                }
+            } else {
+                if (clearBtn) clearBtn.classList.add('hidden');
+                if (destResetBtn) destResetBtn.classList.add('hidden');
+                if (instantBox) instantBox.classList.add('hidden');
+                if (heading) heading.textContent = '⭐ Destinasi Populer Parepare';
+                if (subheading) subheading.textContent = '9 destinasi ikonik wajib dikunjungi saat berada di Kota Parepare';
+            }
+
+            renderDestinationsGrid(filtered);
+        }
+
+        function executeSearchAndNavigate() {
+            const input = document.getElementById('search-input');
+            const instantBox = document.getElementById('instant-search-results');
+            if (instantBox) instantBox.classList.add('hidden');
+            const val = input ? input.value : '';
+            handleSearch(val);
+            navigateTo('destinasi');
+        }
+
+        function quickSearch(keyword) {
+            const input = document.getElementById('search-input');
+            if (input) {
+                input.value = keyword;
+                handleSearch(keyword);
+            }
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            handleSearch('');
+        }
+
+        function renderDestinationsGrid(list) {
+            const grid = document.getElementById('destinations-grid');
+            const emptyState = document.getElementById('search-empty-state');
+            const counter = document.getElementById('search-result-counter');
+
+            counter.textContent = `Menampilkan ${list.length} destinasi`;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const badgeGradients = [
+                'from-rose-500 to-orange-500',
+                'from-sky-500 to-teal-500',
+                'from-amber-500 to-orange-500',
+                'from-emerald-500 to-teal-600',
+                'from-purple-500 to-pink-500',
+                'from-cyan-500 to-blue-600'
+            ];
+
+            grid.innerHTML = list.map((dest, idx) => {
+                const isFav = favorites.includes(dest.id);
+                const badgeGrad = badgeGradients[idx % badgeGradients.length];
+                return `
+                    <article onclick="openDestinationDetail('${dest.id}')" style="animation-delay: ${idx * 50}ms" class="card-reveal group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-sky-900/10 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-slate-200">
+                            <img 
+                                src="${dest.image}" 
+                                onerror="this.onerror=null; this.src='${dest.fallbackImage}'"
+                                alt="${dest.name}" 
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent"></div>
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r ${badgeGrad} text-white text-[11px] font-bold shadow-md">
+                                    ${dest.shortTag}
+                                </span>
+                                <button 
+                                    onclick="event.stopPropagation(); toggleFavorite('${dest.id}')" 
+                                    class="w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-md transition-transform hover:scale-110 cursor-pointer ${isFav ? 'text-rose-500' : 'text-slate-600'}"
+                                    title="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
+                                >
+                                    <span class="text-base leading-none">${isFav ? '❤️' : '🤍'}</span>
+                                </button>
+                            </div>
+
+                            <!-- Bottom Overlay Location & Rating -->
+                            <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
+                                <span class="text-xs font-medium text-slate-100 flex items-center gap-1 truncate pr-2">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                                    <span class="truncate">${dest.locationShort}</span>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-black/50 backdrop-blur-md text-amber-300 text-xs font-extrabold shrink-0">
+                                    ★ ${dest.rating}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 sm:p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-coastal-600 transition-colors mb-2 line-clamp-1">
+                                    ${dest.name}
+                                </h3>
+                                <p class="text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
+                                    ${dest.profile}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold">🎟️ ${dest.mainInfo.ticket}</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-50 group-hover:bg-gradient-to-r group-hover:from-coastal-600 group-hover:to-teal-500 text-coastal-700 group-hover:text-white font-heading font-bold text-xs transition-all">
+                                    <span>Lihat Detail</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 6. HALAMAN DETAIL DESTINASI (SCENE 5 - 11)
+        // =========================================================================
+        function openDestinationDetail(destId) {
+            const dest = DESTINATIONS.find(d => d.id === destId);
+            if (!dest) return;
+
+            currentDestinationId = dest.id;
+
+            // Update Breadcrumb & Header
+            document.getElementById('detail-breadcrumb-name').textContent = dest.name;
+            const imgEl = document.getElementById('detail-image');
+            imgEl.src = dest.image;
+            imgEl.alt = dest.name;
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = dest.fallbackImage;
+            };
+
+            document.getElementById('detail-tagline-badge').textContent = dest.shortTag;
+            document.getElementById('detail-rating').textContent = dest.rating;
+            document.getElementById('detail-title').textContent = dest.name;
+            document.getElementById('detail-location-short').textContent = dest.locationShort;
+
+            // Update Main Info Table
+            document.getElementById('detail-main-ticket').textContent = dest.mainInfo.ticket;
+            document.getElementById('detail-main-hours').textContent = dest.mainInfo.hours;
+            document.getElementById('detail-main-loc').textContent = dest.mainInfo.location;
+            document.getElementById('detail-main-attraction').textContent = dest.mainInfo.attraction;
+            document.getElementById('detail-main-activity').textContent = dest.mainInfo.activity;
+
+            // Update Profil & Sejarah
+            document.getElementById('detail-profile').textContent = dest.profile;
+            document.getElementById('detail-history').textContent = dest.history;
+            document.getElementById('detail-attraction-desc').textContent = dest.attractionDesc;
+            document.getElementById('detail-activities-desc').textContent = dest.activitiesDesc;
+            document.getElementById('detail-condition').textContent = dest.condition;
+            document.getElementById('detail-tips').textContent = dest.tips;
+
+            // Update Informasi Penting
+            document.getElementById('info-ticket').textContent = dest.details.ticket;
+            document.getElementById('info-hours').textContent = dest.details.hours;
+            document.getElementById('info-address').textContent = dest.details.address;
+            document.getElementById('info-access').textContent = dest.details.access;
+            document.getElementById('info-parking').textContent = dest.details.parking;
+            document.getElementById('info-toilet').textContent = dest.details.toilet;
+            document.getElementById('info-food').textContent = dest.details.food;
+            document.getElementById('info-contact').textContent = dest.details.contact;
+
+            // Update Favorite Button State
+            updateDetailFavoriteButton();
+
+            // Render Reviews & Nearby
+            renderReviewsForDestination(dest.id);
+            renderNearbyDestinations(dest);
+
+            // Switch View
+            document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
+            document.getElementById('view-detail').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderNearbyDestinations(currentDest) {
+            document.getElementById('nearby-source-name').textContent = currentDest.name;
+            const grid = document.getElementById('nearby-destinations-grid');
+
+            const nearbyList = (currentDest.nearbyIds || [])
+                .map(id => DESTINATIONS.find(d => d.id === id))
+                .filter(Boolean);
+
+            grid.innerHTML = nearbyList.map(item => `
+                <div onclick="openDestinationDetail('${item.id}')" class="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col">
+                    <div class="h-36 overflow-hidden bg-slate-200 relative">
+                        <img 
+                            src="${item.image}" 
+                            onerror="this.onerror=null; this.src='${item.fallbackImage}'"
+                            alt="${item.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/55 text-amber-300 text-xs font-bold">
+                            ★ ${item.rating}
+                        </span>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-heading font-bold text-slate-900 text-sm group-hover:text-coastal-600 transition-colors line-clamp-1">
+                                ${item.name}
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${item.locationShort}</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-coastal-600">
+                            <span>${item.mainInfo.ticket}</span>
+                            <span>Kunjungi →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 7. PETA WISATA INTERAKTIF (GOOGLE MAPS EMBED)
+        // =========================================================================
+        function renderMapLists() {
+            const homeList = document.getElementById('map-sidebar-list');
+            const fullList = document.getElementById('fullpage-map-list');
+
+            const buildItems = (targetPrefix) => DESTINATIONS.map((dest, index) => `
+                <div class="p-3 rounded-2xl border border-slate-200/80 hover:border-coastal-400 bg-slate-50/60 hover:bg-coastal-50/60 transition-all flex items-center justify-between gap-2.5">
+                    <button onclick="focusGoogleMapLocation('${dest.id}', '${targetPrefix}')" class="flex items-center gap-3 text-left flex-1 min-w-0 cursor-pointer">
+                        <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-coastal-600 to-teal-500 text-white font-heading font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                            ${index + 1}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="font-heading font-bold text-slate-900 text-xs sm:text-sm truncate">${dest.name}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${dest.locationShort}</div>
+                        </div>
+                    </button>
+                    <button onclick="openDestinationDetail('${dest.id}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-coastal-600 text-coastal-700 hover:text-white border border-slate-200 text-[11px] font-bold shrink-0 transition-colors cursor-pointer">
+                        Detail
+                    </button>
+                </div>
+            `).join('');
+
+            if (homeList) homeList.innerHTML = buildItems('home');
+            if (fullList) fullList.innerHTML = buildItems('full');
+        }
+
+        function focusGoogleMapLocation(destId, targetPrefix) {
+            const dest = DESTINATIONS.find(d => d.id === destId);
+            if (!dest) return;
+
+            const embedUrl = `https://maps.google.com/maps?q=${dest.gmapsQuery}&t=&z=17&ie=UTF8&iwloc=B&output=embed`;
+
+            if (targetPrefix === 'home' || !targetPrefix) {
+                const iframe = document.getElementById('home-gmaps-iframe');
+                const label = document.getElementById('home-gmaps-active-label');
+                const ext = document.getElementById('home-gmaps-external');
+                if (iframe) iframe.src = embedUrl;
+                if (label) label.textContent = `Google Maps: ${dest.name}`;
+                if (ext) ext.href = dest.mapsUrl;
+            }
+
+            if (targetPrefix === 'full' || !targetPrefix) {
+                const iframeFull = document.getElementById('full-gmaps-iframe');
+                const labelFull = document.getElementById('full-gmaps-active-label');
+                const extFull = document.getElementById('full-gmaps-external');
+                if (iframeFull) iframeFull.src = embedUrl;
+                if (labelFull) labelFull.textContent = `Google Maps: ${dest.name}`;
+                if (extFull) extFull.href = dest.mapsUrl;
+            }
+        }
+
+        function showAllParepareGoogleMaps() {
+            const iframe = document.getElementById('home-gmaps-iframe');
+            const label = document.getElementById('home-gmaps-active-label');
+            const ext = document.getElementById('home-gmaps-external');
+            if (iframe) iframe.src = "https://maps.google.com/maps?q=Kota+Parepare+Sulawesi+Selatan&t=&z=13&ie=UTF8&iwloc=B&output=embed";
+            if (label) label.textContent = "Google Maps: Peta Kota Parepare";
+            if (ext) ext.href = "https://maps.google.com/?q=Kota+Parepare+Sulawesi+Selatan";
+        }
+
+        // =========================================================================
+        // 8. MODAL PETUNJUK ARAH (SCENE 8)
+        // =========================================================================
+        function openDirectionsModal() {
+            const dest = DESTINATIONS.find(d => d.id === currentDestinationId);
+            if (!dest) return;
+
+            document.getElementById('dir-dest-name').textContent = dest.name;
+            document.getElementById('dir-dest-address').textContent = dest.details.address;
+            document.getElementById('dir-distance').textContent = dest.directions.distance;
+            document.getElementById('dir-duration').textContent = dest.directions.duration;
+            document.getElementById('dir-route').textContent = dest.directions.route;
+            document.getElementById('dir-gmaps-link').href = dest.mapsUrl;
+
+            const modal = document.getElementById('directions-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeDirectionsModal() {
+            const modal = document.getElementById('directions-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 9. FITUR FAVORIT SAYA (SCENE 10)
+        // =========================================================================
+        function toggleFavorite(destId) {
+            const dest = DESTINATIONS.find(d => d.id === destId);
+            if (!dest) return;
+
+            const index = favorites.indexOf(destId);
+            if (index === -1) {
+                favorites.push(destId);
+                showToast(`❤️ "${dest.name}" disimpan ke Favorit`);
+            } else {
+                favorites.splice(index, 1);
+                showToast(`💔 "${dest.name}" dihapus dari Favorit`);
+            }
+
+            saveFavoritesToStorage();
+            updateDetailFavoriteButton();
+
+            // Refresh grid jika sedang di beranda atau favorit
+            const searchVal = document.getElementById('search-input')?.value || '';
+            handleSearch(searchVal);
+            if (!document.getElementById('view-favorit').classList.contains('hidden')) {
+                renderFavoritesView();
+            }
+        }
+
+        function toggleCurrentFavorite() {
+            toggleFavorite(currentDestinationId);
+        }
+
+        function updateDetailFavoriteButton() {
+            const btn = document.getElementById('detail-fav-btn');
+            const icon = document.getElementById('detail-fav-icon');
+            const text = document.getElementById('detail-fav-text');
+            if (!btn || !icon || !text) return;
+
+            const isFav = favorites.includes(currentDestinationId);
+            if (isFav) {
+                btn.classList.remove('bg-rose-50', 'text-rose-600', 'border-rose-200');
+                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                icon.textContent = '♥';
+                text.textContent = 'Tersimpan';
+            } else {
+                btn.classList.add('bg-rose-50', 'text-rose-600', 'border-rose-200');
+                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+                icon.textContent = '♡';
+                text.textContent = 'Simpan';
+            }
+        }
+
+        function updateFavoriteBadges() {
+            const count = favorites.length;
+            const navBadge = document.getElementById('nav-fav-badge');
+            const mobileBadge = document.getElementById('mobile-fav-badge');
+            const drawerBadge = document.getElementById('drawer-fav-badge');
+
+            if (navBadge) navBadge.textContent = count;
+            if (mobileBadge) mobileBadge.textContent = count;
+            if (drawerBadge) drawerBadge.textContent = count;
+        }
+
+        function renderFavoritesView() {
+            const grid = document.getElementById('favorites-grid');
+            const empty = document.getElementById('favorites-empty');
+            const favDestinations = favorites
+                .map(id => DESTINATIONS.find(d => d.id === id))
+                .filter(Boolean);
+
+            if (favDestinations.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = favDestinations.map(dest => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm flex flex-col">
+                    <div onclick="openDestinationDetail('${dest.id}')" class="relative h-48 bg-slate-200 cursor-pointer overflow-hidden">
+                        <img 
+                            src="${dest.image}" 
+                            onerror="this.onerror=null; this.src='${dest.fallbackImage}'"
+                            alt="${dest.name}" 
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        >
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+                            📍 ${dest.locationShort}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openDestinationDetail('${dest.id}')" class="font-heading font-extrabold text-lg text-slate-900 hover:text-coastal-600 cursor-pointer mb-1.5">
+                                ${dest.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 line-clamp-2 mb-4">${dest.profile}</p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                            <button onclick="openDestinationDetail('${dest.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-coastal-600 hover:bg-coastal-700 text-white font-bold text-xs transition-colors cursor-pointer">
+                                Lihat Detail
+                            </button>
+                            <button onclick="toggleFavorite('${dest.id}')" class="py-2.5 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition-colors cursor-pointer" title="Hapus Favorit">
+                                Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 10. RATING & REVIEW PENGUNJUNG (BERSIH TANPA ULASAN CONTOH)
+        // =========================================================================
+        function setRating(stars) {
+            selectedRating = stars;
+            const labels = {
+                1: '1/5 Kurang Memuaskan',
+                2: '2/5 Cukup',
+                3: '3/5 Bagus',
+                4: '4/5 Sangat Bagus',
+                5: '5/5 Luar Biasa'
+            };
+
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const s = parseInt(btn.getAttribute('data-star'), 10);
+                if (s <= stars) {
+                    btn.classList.add('text-amber-400');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('text-amber-400');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            const labelEl = document.getElementById('rating-label');
+            if (labelEl) labelEl.textContent = labels[stars] || '5/5 Luar Biasa';
+        }
+
+        function previewReviewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('review-photo-filename').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pendingReviewPhoto = e.target.result;
+                document.getElementById('review-photo-preview').src = pendingReviewPhoto;
+                document.getElementById('review-photo-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('reviewer-name');
+            const commentInput = document.getElementById('review-comment');
+
+            const name = nameInput.value.trim() || 'Wisatawan';
+            const comment = commentInput.value.trim();
+            if (!comment) return;
+
+            if (!reviewsByDest[currentDestinationId]) {
+                reviewsByDest[currentDestinationId] = [];
+            }
+
+            reviewsByDest[currentDestinationId].unshift({
+                name,
+                rating: selectedRating,
+                comment,
+                photo: pendingReviewPhoto,
+                date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+            });
+
+            saveReviewsToStorage();
+            renderReviewsForDestination(currentDestinationId);
+
+            // Reset Form
+            nameInput.value = '';
+            commentInput.value = '';
+            pendingReviewPhoto = null;
+            document.getElementById('review-photo-input').value = '';
+            document.getElementById('review-photo-filename').textContent = '';
+            document.getElementById('review-photo-preview-box').classList.add('hidden');
+            setRating(5);
+
+            showToast('✅ Terima kasih! Ulasan Anda berhasil ditambahkan.');
+        }
+
+        function renderReviewsForDestination(destId) {
+            const listEl = document.getElementById('reviews-list');
+            const countEl = document.getElementById('detail-review-count');
+            const scoreEl = document.getElementById('review-summary-score');
+            const dest = DESTINATIONS.find(d => d.id === destId);
+
+            const reviews = reviewsByDest[destId] || [];
+            if (countEl) countEl.textContent = reviews.length;
+
+            if (reviews.length > 0) {
+                const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+                if (scoreEl) scoreEl.textContent = avg;
+            } else if (dest && scoreEl) {
+                scoreEl.textContent = dest.rating;
+            }
+
+            if (reviews.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-slate-500 text-sm">
+                        Belum ada ulasan pengunjung untuk destinasi ini. Jadilah yang pertama membagikan pengalaman Anda!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = reviews.map(rev => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-coastal-100 text-coastal-700 font-heading font-bold text-sm flex items-center justify-center">
+                                ${rev.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">${rev.name}</div>
+                                <div class="text-[11px] text-slate-400">${rev.date}</div>
+                            </div>
+                        </div>
+                        <div class="text-amber-400 text-sm font-bold">
+                            ${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">${rev.comment}</p>
+                    ${rev.photo ? `<img src="${rev.photo}" alt="Foto Ulasan" class="mt-3 h-28 w-40 object-cover rounded-xl border border-slate-200">` : ''}
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 12. BAGIKAN DESTINASI & TOAST NOTIFICATION
+        // =========================================================================
+        function shareDestination() {
+            const dest = DESTINATIONS.find(d => d.id === currentDestinationId);
+            if (!dest) return;
+
+            const shareText = `Yuk kunjungi ${dest.name} (${dest.locationShort}) di Explore Parepare! Tiket: ${dest.mainInfo.ticket}.`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 Info destinasi berhasil disalin ke clipboard!');
+            } catch (e) {
+                showToast('ℹ️ Siap dibagikan: ' + dest.name);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 pointer-events-auto';
+            toast.textContent = message;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 13. INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            // Muat foto permanen dari IndexedDB & Embedded state jika ada
+            const dbPhotos = await loadAllPhotosFromIndexedDB();
+            const embeddedPhotos = window.__EMBEDDED_CUSTOM_PHOTOS__ || {};
+            customPhotos = { ...embeddedPhotos, ...customPhotos, ...dbPhotos };
+
+            DESTINATIONS.forEach(d => {
+                if (customPhotos[d.id]) {
+                    d.image = customPhotos[d.id];
+                }
+            });
+
+            renderDestinationsGrid(DESTINATIONS);
+            renderMapLists();
+            updateFavoriteBadges();
+            setRating(5);
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
